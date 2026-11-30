@@ -1,7 +1,9 @@
 import {
   getFinanceCtaValue,
   getFinanceSurfaceColorStyle,
+  hasImageSource,
 } from "../shared/sectionHelpers";
+import { getImageUrl } from "../shared/components/contentBlocks/image/Image";
 import "../shared/typography.css";
 import type { SectionConfig } from "@yext/visual-editor";
 
@@ -295,31 +297,6 @@ const normalizeResolvedLink = ({
   }
 
   return normalizeLink(link, linkType);
-};
-
-const hasImageSource = (
-  image: ImageType | ComplexImageType | TranslatableAssetImage | undefined,
-): boolean => {
-  if (!image || typeof image !== "object") {
-    return false;
-  }
-
-  if ("url" in image && typeof image.url === "string" && image.url.trim()) {
-    return true;
-  }
-
-  if (
-    "image" in image &&
-    image.image &&
-    typeof image.image === "object" &&
-    "url" in image.image &&
-    typeof image.image.url === "string" &&
-    image.image.url.trim()
-  ) {
-    return true;
-  }
-
-  return false;
 };
 
 const SharedHeaderDefaultUtilityIcon = () => (
@@ -781,25 +758,10 @@ const CommunityFinanceHeaderComponent: PuckComponent<
     iconImage?: ImageType | ComplexImageType | TranslatableAssetImage;
     iconImageProps: SharedHeaderAction["iconImage"];
   }) => {
-    if (!hasImageSource(iconImage)) {
-      return <SharedHeaderDefaultUtilityIcon />;
-    }
-
-    const resolvedIconImage = iconImage as
-      | ImageType
-      | ComplexImageType
-      | TranslatableAssetImage;
     const iconHeight = 32;
     const iconAspectRatio =
       iconImageProps.aspectRatio > 0 ? iconImageProps.aspectRatio : 1;
-    const iconUrl =
-      "image" in resolvedIconImage
-        ? typeof resolvedIconImage.image?.url === "string"
-          ? resolvedIconImage.image.url
-          : undefined
-        : typeof resolvedIconImage.url === "string"
-          ? resolvedIconImage.url
-          : undefined;
+    const iconUrl = getImageUrl(iconImage, locale);
     if (!iconUrl) {
       return <SharedHeaderDefaultUtilityIcon />;
     }
@@ -924,7 +886,7 @@ const CommunityFinanceHeaderComponent: PuckComponent<
   );
 
   const renderLogo = () => {
-    if (!showLogo || !hasImageSource(resolvedLogoImage)) {
+    if (!showLogo || !hasImageSource(resolvedLogoImage, locale)) {
       return null;
     }
 

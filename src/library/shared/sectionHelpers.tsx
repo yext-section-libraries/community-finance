@@ -1,5 +1,5 @@
 import * as React from "react";
-import type { ImageType } from "@yext/pages-components";
+import type { ComplexImageType, ImageType } from "@yext/pages-components";
 import {
   msg,
   MaybeRTF,
@@ -7,12 +7,15 @@ import {
   getDefaultForegroundColor,
   getSurfaceColorStyle,
   isDarkColor,
+  isLocalizedAssetImage,
+  resolveLocalizedAssetImage,
   type MaybeRTFProps,
   type ComprehensiveCTAValue,
   type RichText,
   type StyledTextValue,
   type StreamDocument,
   type ThemeColor,
+  type TranslatableAssetImage,
 } from "@yext/visual-editor";
 
 export type FinanceSectionVerticalPaddingValue =
@@ -165,7 +168,14 @@ export const isRichTextEmpty = (value: unknown): boolean => {
   return false;
 };
 
-export const hasImageSource = (image: unknown): image is ImageType => {
+/** Checks the image for a usable URL in the active locale. */
+export const hasImageSource = (
+  image: unknown,
+  locale?: string,
+): image is ImageType | ComplexImageType | TranslatableAssetImage => {
+  if (isLocalizedAssetImage(image)) {
+    image = locale ? resolveLocalizedAssetImage(image, locale) : undefined;
+  }
   if (!image || typeof image !== "object") return false;
   if ("url" in image && typeof image.url === "string") {
     return image.url.trim().length > 0;

@@ -10,7 +10,7 @@ import type { SectionConfig } from "@yext/visual-editor";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import type { PuckComponent } from "@puckeditor/core";
-import { AnalyticsScopeProvider, type ImageType } from "@yext/pages-components";
+import { AnalyticsScopeProvider } from "@yext/pages-components";
 import {
   msg,
   Background,
@@ -423,7 +423,7 @@ const ServiceImage = ({
   image,
   styles,
 }: {
-  image: ImageType | undefined;
+  image: TranslatableAssetImage | undefined;
   styles: ServiceCardStyles["image"];
 }) => {
   if (!hasImageSource(image)) {

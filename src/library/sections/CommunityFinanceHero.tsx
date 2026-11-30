@@ -14,7 +14,6 @@ import {
   AnalyticsScopeProvider,
   HoursStatus,
   type HoursType,
-  type ImageType,
   type StatusParams,
 } from "@yext/pages-components";
 import {
@@ -34,6 +33,7 @@ import {
   type StyledImageValue,
   type StyledTextValue,
   type ThemeColor,
+  type TranslatableAssetImage,
   type TranslatableRichText,
   type TranslatableString,
   type YextComponentConfig,
@@ -58,7 +58,7 @@ type StyledBody = {
 };
 
 type HeroImage = {
-  image: YextEntityField<ImageType>;
+  image: YextEntityField<TranslatableAssetImage>;
   aspectRatio: number;
   imageConstrain: "fixed" | "filled";
   styles: StyledImageValue;
@@ -336,7 +336,7 @@ const CommunityFinanceHeroComponent: PuckComponent<
     locale,
     streamDocument,
   );
-  const hasHeroImage = hasImageSource(resolvedHeroImage);
+  const hasHeroImage = hasImageSource(resolvedHeroImage, locale);
   const paddingBlock =
     props.section.styles.verticalPadding === "default"
       ? "var(--padding-pageSection-verticalPadding)"
