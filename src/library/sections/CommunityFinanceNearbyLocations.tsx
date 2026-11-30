@@ -601,7 +601,9 @@ const CommunityFinanceNearbyLocationsComponent: PuckComponent<
         liveVisibility={props.section.visibleOnLivePage}
         isEditing={props.puck.isEditing}
       >
-        <section
+        <Background
+          as="section"
+          background={props.section.backgroundColor}
           className="yext-community-finance-nearby-locations border-t border-current/10"
           style={{
             ...getFinanceSurfaceColorStyle(
@@ -1020,7 +1022,7 @@ const CommunityFinanceNearbyLocationsComponent: PuckComponent<
               </EntityField>
             ) : null}
           </div>
-        </section>
+        </Background>
       </VisibilityWrapper>
     </AnalyticsScopeProvider>
   );
