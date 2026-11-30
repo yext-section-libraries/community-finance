@@ -10,7 +10,7 @@ import type { SectionConfig } from "@yext/visual-editor";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import type { PuckComponent } from "@puckeditor/core";
-import { AnalyticsScopeProvider, type ImageType } from "@yext/pages-components";
+import { AnalyticsScopeProvider } from "@yext/pages-components";
 import {
   msg,
   Background,
@@ -23,10 +23,12 @@ import {
   getAnalyticsScopeHash,
   getDefaultRTF,
   getThemeColorCssValue,
+  resolveLocalizedAssetImage,
   type ComprehensiveCTAValue,
   type StyledImageValue,
   type StyledTextValue,
   type ThemeColor,
+  type TranslatableAssetImage,
   type TranslatableRichText,
   type EnhancedTranslatableCTA,
   type TranslatableString,
@@ -122,7 +124,7 @@ type ServiceCardFields = {
   title: YextEntityField<TranslatableString>;
   description: YextEntityField<TranslatableRichText>;
   cta: YextEntityField<EnhancedTranslatableCTA>;
-  image: YextEntityField<ImageType>;
+  image: YextEntityField<TranslatableAssetImage>;
 };
 
 const createServiceDefaultValue = (
@@ -421,7 +423,7 @@ const ServiceImage = ({
   image,
   styles,
 }: {
-  image: ImageType | undefined;
+  image: TranslatableAssetImage | undefined;
   styles: ServiceCardStyles["image"];
 }) => {
   if (!hasImageSource(image)) {
@@ -480,7 +482,7 @@ const CommunityFinanceFeaturedServicesComponent: PuckComponent<
     streamDocument,
   );
   const hasAnyImages = resolvedServices.some((service) =>
-    hasImageSource(service.image),
+    hasImageSource(resolveLocalizedAssetImage(service.image, locale)),
   );
 
   return (
@@ -650,7 +652,10 @@ const CommunityFinanceFeaturedServicesComponent: PuckComponent<
                     props.services.styles.title.fontColor?.selectedColor,
                   );
                   const serviceCtaVariant = props.services.styles.cta.variant;
-                  const hasServiceImage = hasImageSource(service.image);
+                  const serviceImage = resolveLocalizedAssetImage(
+                    service.image,
+                    locale,
+                  );
                   const serviceCtaValue:
                     Partial<ComprehensiveCTAValue> | undefined = service.cta
                     ? {
@@ -679,9 +684,9 @@ const CommunityFinanceFeaturedServicesComponent: PuckComponent<
                       )}
                     >
                       {hasAnyImages ? (
-                        hasServiceImage ? (
+                        hasImageSource(serviceImage) ? (
                           <ServiceImage
-                            image={service.image}
+                            image={serviceImage}
                             styles={props.services.styles.image}
                           />
                         ) : (

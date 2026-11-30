@@ -12,7 +12,6 @@ import { useTranslation } from "react-i18next";
 import type { PuckComponent } from "@puckeditor/core";
 import {
   AnalyticsScopeProvider,
-  type ImageType,
 } from "@yext/pages-components";
 import {
   msg,
@@ -31,6 +30,7 @@ import {
   type StyledImageValue,
   type StyledTextValue,
   type ThemeColor,
+  type TranslatableAssetImage,
   type TranslatableRichText,
   type TranslatableString,
   type YextComponentConfig,
@@ -119,7 +119,7 @@ type LinkItem = {
 };
 
 type SectionImage = {
-  image: YextEntityField<ImageType>;
+  image: YextEntityField<TranslatableAssetImage>;
   aspectRatio: number;
   imageConstrain: "fixed" | "filled";
   styles: StyledImageValue;
@@ -288,7 +288,7 @@ const CommunityFinanceBeforeMeetComponent: PuckComponent<
     locale,
     streamDocument,
   );
-  const hasImage = hasImageSource(resolvedImage);
+  const hasImage = hasImageSource(resolvedImage, locale);
   const paddingBlock =
     props.section.styles.verticalPadding === "default"
       ? "var(--padding-pageSection-verticalPadding)"

@@ -10,7 +10,7 @@ import type { SectionConfig } from "@yext/visual-editor";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import type { PuckComponent } from "@puckeditor/core";
-import { AnalyticsScopeProvider, type ImageType } from "@yext/pages-components";
+import { AnalyticsScopeProvider } from "@yext/pages-components";
 import {
   msg,
   Background,
@@ -31,6 +31,7 @@ import {
   type StyledImageValue,
   type StyledTextValue,
   type ThemeColor,
+  type TranslatableAssetImage,
   type TranslatableRichText,
   type TranslatableString,
   type YextComponentConfig,
@@ -125,7 +126,7 @@ type TeamMemberFields = {
   licenses: YextEntityField<TranslatableString[]>;
   specialties: YextEntityField<TranslatableRichText>;
   cta: YextEntityField<EnhancedTranslatableCTA>;
-  image: YextEntityField<ImageType>;
+  image: YextEntityField<TranslatableAssetImage>;
 };
 
 const createTeamMemberDefaultValue = (
@@ -743,7 +744,7 @@ const CommunityFinanceMeetTeamComponent: PuckComponent<
             <div className="mt-8 grid gap-5 md:grid-cols-2">
               {resolvedAdvisors.map((advisor) => {
                 const resolvedImage = advisor.image;
-                const hasAdvisorImage = hasImageSource(resolvedImage);
+                const hasAdvisorImage = hasImageSource(resolvedImage, locale);
                 const resolvedName = advisor.name
                   ? resolveComponentData(
                       advisor.name,
