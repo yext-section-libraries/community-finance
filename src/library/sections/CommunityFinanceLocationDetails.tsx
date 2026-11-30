@@ -20,6 +20,7 @@ import { parsePhoneNumber } from "awesome-phonenumber";
 import { FaPhone, FaRegEnvelope } from "react-icons/fa";
 import {
   msg,
+  Background,
   VisibilityWrapper,
   ComprehensiveCTA,
   EntityField,
@@ -853,7 +854,9 @@ const CommunityFinanceLocationDetailsComponent: PuckComponent<
         liveVisibility={props.section.visibleOnLivePage}
         isEditing={props.puck.isEditing}
       >
-        <section
+        <Background
+          as="section"
+          background={props.section.backgroundColor}
           className="yext-community-finance-location-details border-y border-current/10"
           style={{
             ...getFinanceSurfaceColorStyle(
@@ -1567,7 +1570,7 @@ const CommunityFinanceLocationDetailsComponent: PuckComponent<
               </article>
             </div>
           </div>
-        </section>
+        </Background>
       </VisibilityWrapper>
     </AnalyticsScopeProvider>
   );
